@@ -92,13 +92,22 @@ def indices(day):
 
 
 def sensex(day):
-    res = get("https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?range=1mo&interval=1d"
-              ).json()["chart"]["result"][0]
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&range="
     ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
-    closes = [(dt.datetime.fromtimestamp(t, ist).date(), c)
-              for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c]
-    i = [d for d, _ in closes].index(day)
-    val, prev = closes[i][1], closes[i - 1][1]
+    date_of = lambda t: dt.datetime.fromtimestamp(t, ist).date()
+
+    # Latest din: Yahoo ke summary (meta) se, daily list mein yeh kabhi khali hota hai
+    meta = get(url + "1d").json()["chart"]["result"][0]["meta"]
+    if date_of(meta["regularMarketTime"]) == day:
+        val, prev = meta["regularMarketPrice"], meta["chartPreviousClose"]
+    else:
+        res = get(url + "1mo").json()["chart"]["result"][0]
+        days = [date_of(t) for t in res["timestamp"]]
+        closes = res["indicators"]["quote"][0]["close"]
+        i = days.index(day) if day in days else 0
+        if i == 0 or not closes[i] or not closes[i - 1]:
+            raise RuntimeError(f"Sensex data {day} ke liye Yahoo par nahi mila")
+        val, prev = closes[i], closes[i - 1]
     return {"val": round(val, 2), "chg": round(val - prev, 2), "pct": round((val - prev) / prev * 100, 2)}
 
 
@@ -106,7 +115,8 @@ def main():
     day, fii, dii = cash()
     data = json.loads(OUT.read_text()) if OUT.exists() else {}
     key = day.isoformat()
-    if key in data:
+    page = OUT.with_name("FIIDII.html")
+    if key in data or (page.exists() and f'"{key}":' in page.read_text(encoding="utf-8")):
         print(key, "pehle se hai")
         return
     # Koi bhi hissa fail hua to kuch save nahi hoga (adhoora/galat data nahi jayega)
