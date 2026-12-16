@@ -92,23 +92,51 @@ def indices(day):
 
 
 def sensex(day):
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&range="
     ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
     date_of = lambda t: dt.datetime.fromtimestamp(t, ist).date()
+    pts, tried = {}, []
 
-    # Latest din: Yahoo ke summary (meta) se, daily list mein yeh kabhi khali hota hai
-    meta = get(url + "1d").json()["chart"]["result"][0]["meta"]
-    if date_of(meta["regularMarketTime"]) == day:
-        val, prev = meta["regularMarketPrice"], meta["chartPreviousClose"]
-    else:
-        res = get(url + "1mo").json()["chart"]["result"][0]
-        days = [date_of(t) for t in res["timestamp"]]
-        closes = res["indicators"]["quote"][0]["close"]
-        i = days.index(day) if day in days else 0
-        if i == 0 or not closes[i] or not closes[i - 1]:
-            raise RuntimeError(f"Sensex data {day} ke liye Yahoo par nahi mila")
-        val, prev = closes[i], closes[i - 1]
-    return {"val": round(val, 2), "chg": round(val - prev, 2), "pct": round((val - prev) / prev * 100, 2)}
+    def have():
+        return day in pts and any(d < day for d in pts)
+
+    def yahoo(host, rng):
+        url = f"https://{host}/v8/finance/chart/%5EBSESN?interval=1d&range={rng}"
+        res = get(url).json()["chart"]["result"][0]
+        for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
+            if c:
+                pts.setdefault(date_of(t), c)
+        meta = res["meta"]
+        if date_of(meta["regularMarketTime"]) == day:
+            pts[day] = meta["regularMarketPrice"]
+
+    def stooq():
+        text = get("https://stooq.com/q/d/l/?s=%5Esns&i=d").content.decode("utf-8-sig")
+        for r in csv.DictReader(io.StringIO(text)):
+            try:
+                pts.setdefault(dt.date.fromisoformat(r["Date"]), num(r["Close"]))
+            except (KeyError, ValueError):
+                continue
+
+    # Yahoo kabhi kisi din ki bar chhod deta hai, isliye alag-alag host/range aur phir Stooq
+    sources = [(yahoo, h, r) for r in ("1mo", "5d", "3mo") for h in
+               ("query1.finance.yahoo.com", "query2.finance.yahoo.com")] + [(stooq,)]
+    for fn, *args in sources:
+        try:
+            fn(*args)
+        except Exception as e:
+            tried.append(f"{fn.__name__}{tuple(args)}: {type(e).__name__}")
+        if have():
+            break
+
+    if day not in pts:
+        raise RuntimeError(f"Sensex {day} kisi source par nahi mila; "
+                           f"mila: {sorted(pts)[-4:]}; fail: {tried}")
+    earlier = [d for d in pts if d < day]
+    if not earlier:
+        raise RuntimeError(f"Sensex ka pichla close {day} se pehle nahi mila")
+    val, prev = pts[day], pts[max(earlier)]
+    return {"val": round(val, 2), "chg": round(val - prev, 2),
+            "pct": round((val - prev) / prev * 100, 2)}
 
 
 def main():
