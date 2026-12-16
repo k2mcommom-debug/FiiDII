@@ -92,23 +92,31 @@ def indices(day):
 
 
 def sensex(day):
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&range="
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&range=1mo"
     ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
     date_of = lambda t: dt.datetime.fromtimestamp(t, ist).date()
 
-    # Latest din: Yahoo ke summary (meta) se, daily list mein yeh kabhi khali hota hai
-    meta = get(url + "1d").json()["chart"]["result"][0]["meta"]
+    res = get(url).json()["chart"]["result"][0]
+    meta = res["meta"]
+    closes = res["indicators"]["quote"][0]["close"]
+    # Sirf woh din jinka close available hai (None skip)
+    pts = {date_of(t): c for t, c in zip(res["timestamp"], closes) if c}
+
     if date_of(meta["regularMarketTime"]) == day:
-        val, prev = meta["regularMarketPrice"], meta["chartPreviousClose"]
+        val = meta["regularMarketPrice"]
+    elif day in pts:
+        val = pts[day]
     else:
-        res = get(url + "1mo").json()["chart"]["result"][0]
-        days = [date_of(t) for t in res["timestamp"]]
-        closes = res["indicators"]["quote"][0]["close"]
-        i = days.index(day) if day in days else 0
-        if i == 0 or not closes[i] or not closes[i - 1]:
-            raise RuntimeError(f"Sensex data {day} ke liye Yahoo par nahi mila")
-        val, prev = closes[i], closes[i - 1]
-    return {"val": round(val, 2), "chg": round(val - prev, 2), "pct": round((val - prev) / prev * 100, 2)}
+        raise RuntimeError(
+            f"Sensex {day} Yahoo par nahi mila; available: {sorted(pts)[-3:]}, "
+            f"meta date: {date_of(meta['regularMarketTime'])}")
+
+    earlier = [d for d in pts if d < day]
+    if not earlier:
+        raise RuntimeError(f"Sensex ka pichla close {day} se pehle nahi mila")
+    prev = pts[max(earlier)]
+    return {"val": round(val, 2), "chg": round(val - prev, 2),
+            "pct": round((val - prev) / prev * 100, 2)}
 
 
 def main():
