@@ -1,0 +1,24 @@
+name: Update FII DII data
+on:
+  schedule:
+    # UTC time. IST mein: 6:30, 7:30, 8:30, 10:30 PM (Mon-Fri)
+    - cron: "0 13,14,15,17 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python update_data.py
+      - run: |
+          [ -f data.json ] || exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || (git commit -m "Daily data update" && git push)
