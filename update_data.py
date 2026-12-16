@@ -94,20 +94,28 @@ def indices(day):
 def sensex(day):
     ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
     date_of = lambda t: dt.datetime.fromtimestamp(t, ist).date()
-    pts, tried = {}, []
+    pts, approx, tried = {}, set(), []
 
     def have():
         return day in pts and any(d < day for d in pts)
 
-    def yahoo(host, rng):
-        url = f"https://{host}/v8/finance/chart/%5EBSESN?interval=1d&range={rng}"
+    def yahoo(host, rng, interval):
+        url = (f"https://{host}/v8/finance/chart/%5EBSESN"
+               f"?interval={interval}&range={rng}&includePrePost=false")
         res = get(url).json()["chart"]["result"][0]
+        last = {}
         for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
             if c:
-                pts.setdefault(date_of(t), c)
+                last[date_of(t)] = c  # din ki aakhri bar (daily mein wahi close hai)
+        for d, c in last.items():
+            if d not in pts:
+                pts[d] = c
+                if interval != "1d":
+                    approx.add(d)  # intraday se bhara hua (daily bar Yahoo par nahi tha)
         meta = res["meta"]
         if date_of(meta["regularMarketTime"]) == day:
             pts[day] = meta["regularMarketPrice"]
+            approx.discard(day)
 
     def stooq():
         text = get("https://stooq.com/q/d/l/?s=%5Esns&i=d").content.decode("utf-8-sig")
@@ -117,9 +125,11 @@ def sensex(day):
             except (KeyError, ValueError):
                 continue
 
-    # Yahoo kabhi kisi din ki bar chhod deta hai, isliye alag-alag host/range aur phir Stooq
-    sources = [(yahoo, h, r) for r in ("1mo", "5d", "3mo") for h in
-               ("query1.finance.yahoo.com", "query2.finance.yahoo.com")] + [(stooq,)]
+    # Pehle daily, phir intraday (Yahoo kabhi daily bar chhod deta hai), phir Stooq
+    sources = [(yahoo, h, "1mo", "1d") for h in ("query1.finance.yahoo.com", "query2.finance.yahoo.com")]
+    sources += [(yahoo, h, rng, iv) for h in ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
+                for rng, iv in (("1mo", "15m"), ("5d", "5m"))]
+    sources.append((stooq,))
     for fn, *args in sources:
         try:
             fn(*args)
@@ -135,6 +145,10 @@ def sensex(day):
     if not earlier:
         raise RuntimeError(f"Sensex ka pichla close {day} se pehle nahi mila")
     val, prev = pts[day], pts[max(earlier)]
+    if abs(val - prev) / prev > 0.10:
+        raise RuntimeError(f"Sensex value shak wali: {val} vs pichla {prev}")
+    if day in approx:
+        print(f"Note: Sensex {day} intraday ki aakhri bar se liya (daily close Yahoo par nahi tha)")
     return {"val": round(val, 2), "chg": round(val - prev, 2),
             "pct": round((val - prev) / prev * 100, 2)}
 
