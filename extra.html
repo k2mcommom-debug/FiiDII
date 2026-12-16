@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>FII/DII Activity – K2M</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2860;
+      --blue: #1a3fa8;
+      --orange: #e87c1e;
+      --orange-light: #f59332;
+      --green: #16a34a;
+      --green-light: #22c55e;
+      --red: #dc2626;
+      --red-light: #ef4444;
+      --gray-bg: #f0f2f8;
+      --card-bg: #ffffff;
+      --text-dark: #111827;
+      --text-mid: #374151;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-light: #f3f4f6;
+      --shadow: 0 2px 16px rgba(15, 40, 96, 0.08);
+      --shadow-lg: 0 8px 32px rgba(15, 40, 96, 0.14);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    .hero {
+      background: linear-gradient(118deg, #0f2860 54%, #f0f2f8 54%);
+      padding: 44px 48px 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 18% 80%, rgba(26, 63, 168, .16) 0%, transparent 60%);
+      pointer-events: none
+    }
+
+    .hero-left {
+      z-index: 1
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 20px;
+      padding: 4px 13px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--orange-light);
+      margin-bottom: 14px
+    }
+
+    .hero-tag span {
+      width: 6px;
+      height: 6px;
+      background: var(--orange-light);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.6s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .4;
+        transform: scale(1.6)
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.06;
+      margin-bottom: 6px
+    }
+
+    .hero h1 em {
+      color: var(--orange-light);
+      font-style: normal
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, .55);
+      font-size: 13px;
+      max-width: 320px
+    }
+
+    .hero-btn {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(232, 124, 30, .36)
+    }
+
+    .hero-btn:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px)
+    }
+
+    .hero-right {
+      display: flex;
+      gap: 14px;
+      z-index: 1
+    }
+
+    .hero-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      min-width: 134px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border-top: 4px solid transparent;
+      transition: transform .2s
+    }
+
+    .hero-card:hover {
+      transform: translateY(-3px)
+    }
+
+    .hero-card.fii {
+      border-top-color: var(--blue)
+    }
+
+    .hero-card.dii {
+      border-top-color: var(--orange)
+    }
+
+    .hero-card .lbl {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px
+    }
+
+    .hero-card .amt {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1
+    }
+
+    .hero-card .amt.pos {
+      color: var(--green)
+    }
+
+    .hero-card .amt.neg {
+      color: var(--red)
+    }
+
+    .hero-card .sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 3px
+    }
+
+    .date-nav-wrap {
+      background: var(--navy);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(15, 40, 96, .2);
+      position: sticky;
+      top: 0;
+      z-index: 100
+    }
+
+    .date-nav-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .3);
+      white-space: nowrap;
+      margin-right: 12px;
+      padding: 17px 0;
+      flex-shrink: 0
+    }
+
+    .date-nav-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, .45);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 15px 11px;
+      transition: color .15s;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center
+    }
+
+    .date-nav-btn:hover {
+      color: var(--orange-light)
+    }
+
+    .date-tabs {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1
+    }
+
+    .date-tabs::-webkit-scrollbar {
+      display: none
+    }
+
+    .date-tab {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: rgba(255, 255, 255, .48);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 15px 16px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color .18s, border-color .18s, background .18s;
+      flex-shrink: 0
+    }
+
+    .date-tab:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .date-tab.active {
+      color: var(--orange-light);
+      border-bottom-color: var(--orange-light);
+      background: rgba(232, 124, 30, .08);
+      font-weight: 600
+    }
+
+    .date-tab .day-name {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: .55;
+      margin-bottom: 2px
+    }
+
+    .date-tab .day-num {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1
+    }
+
+    .content {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 20px 64px
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap
+    }
+
+    .sec-header h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .date-chip {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 13px;
+      border-radius: 20px
+    }
+
+    .unit-tag {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-weight: 500
+    }
+
+    .se-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      animation: fadeUp .5s .14s ease both
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .se-card-head {
+      display: grid;
+      grid-template-columns: 220px 1fr 130px;
+      align-items: center;
+      padding: 12px 20px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase
+    }
+
+    .se-card-head .col-c {
+      text-align: center;
+      color: rgba(255, 255, 255, .5)
+    }
+
+    .se-card-head .col-r {
+      text-align: right;
+      color: rgba(255, 255, 255, .7)
+    }
+
+    .se-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 130px;
+      align-items: center;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border-light);
+      min-height: 48px;
+      transition: background .15s;
+      cursor: default
+    }
+
+    .se-row:last-child {
+      border-bottom: none
+    }
+
+    .se-row:hover {
+      background: #f8faff
+    }
+
+    .se-row.expandable {
+      cursor: pointer
+    }
+
+    .se-row.expandable:hover {
+      background: #f0f4ff
+    }
+
+    .se-row.child-row {
+      background: #fafbff;
+      padding-left: 44px
+    }
+
+    .se-row.child-row:hover {
+      background: #f0f4ff
+    }
+
+    .se-row-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .se-row-name.main {
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 13.5px
+    }
+
+    .expand-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background .15s, transform .2s
+    }
+
+    .se-row.open .expand-icon {
+      background: var(--navy);
+      color: #fff;
+      transform: rotate(0deg)
+    }
+
+    .se-row-bar-wrap {
+      padding: 0 16px;
+      position: relative
+    }
+
+    .se-bar-container {
+      height: 22px;
+      display: flex;
+      align-items: center;
+      position: relative
+    }
+
+    .se-bar-container::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(0, 0, 0, .08)
+    }
+
+    .bar-seg {
+      height: 10px;
+      border-radius: 3px;
+      transition: width 1s cubic-bezier(.25, .8, .25, 1);
+      position: absolute
+    }
+
+    .bar-seg.pos {
+      left: 50%;
+      background: linear-gradient(90deg, #16a34a, #22c55e)
+    }
+
+    .bar-seg.neg {
+      right: 50%;
+      background: linear-gradient(270deg, #dc2626, #f87171)
+    }
+
+    .se-row-val {
+      text-align: right;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      padding-right: 4px
+    }
+
+    .se-row-val.pos {
+      color: var(--green)
+    }
+
+    .se-row-val.neg {
+      color: var(--red)
+    }
+
+    .child-section {
+      display: none
+    }
+
+    .child-section.open {
+      display: block
+    }
+
+    .qstats {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+      animation: fadeUp .5s .04s ease both
+    }
+
+    @media(max-width:700px) {
+      .qstats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .qstat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow)
+    }
+
+    .qstat .ql {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 3px
+    }
+
+    .qstat .qv {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1
+    }
+
+    .qstat .qv.pos {
+      color: var(--green)
+    }
+
+    .qstat .qv.neg {
+      color: var(--red)
+    }
+
+    /* ── MARKET INDICES TICKER BAR ── */
+    .indices-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      animation: fadeUp .5s .18s ease both;
+      overflow: hidden
+    }
+
+    .indices-bar-head {
+      background: var(--navy);
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .indices-bar-head span {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .45)
+    }
+
+    .indices-bar-head i {
+      width: 6px;
+      height: 6px;
+      background: var(--orange-light);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.6s ease-in-out infinite;
+      flex-shrink: 0
+    }
+
+    .indices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr)
+    }
+
+    .index-item {
+      padding: 16px 24px;
+      text-align: center;
+      border-right: 1px solid var(--border-light);
+      position: relative
+    }
+
+    .index-item:last-child {
+      border-right: none
+    }
+
+    .index-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px
+    }
+
+    .index-value {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-bottom: 3px
+    }
+
+    .index-change {
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px
+    }
+
+    .index-change.neg {
+      color: var(--red)
+    }
+
+    .index-change.pos {
+      color: var(--green)
+    }
+
+    .chg-arrow {
+      font-size: 9px
+    }
+
+    @media(max-width:600px) {
+      .indices-grid {
+        grid-template-columns: 1fr
+      }
+
+      .index-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light)
+      }
+
+      .index-item:last-child {
+        border-bottom: none
+      }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px
+    }
+
+    .modal-overlay.open {
+      display: flex
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3)
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 1
+    }
+
+    .modal-head h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+      padding: 2px 6px
+    }
+
+    .modal-body {
+      padding: 20px 24px 24px
+    }
+
+    .modal-date-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap
+    }
+
+    .modal-date-row label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-mid);
+      min-width: 60px
+    }
+
+    .modal-date-row input {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border .2s
+    }
+
+    .modal-date-row input:focus {
+      border-color: var(--blue)
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px
+    }
+
+    .field-group input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border .2s;
+      color: var(--text-dark)
+    }
+
+    .field-group input:focus {
+      border-color: var(--blue)
+    }
+
+    .field-group input.pos-field:focus {
+      border-color: var(--green)
+    }
+
+    .field-group input.neg-field:focus {
+      border-color: var(--red)
+    }
+
+    .modal-section-lbl {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--navy);
+      padding: 10px 0 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border)
+    }
+
+    .btn-cancel {
+      background: var(--border);
+      color: var(--text-mid);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .btn-save {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s
+    }
+
+    .btn-save:hover {
+      background: var(--blue)
+    }
+
+    @media only screen and (max-width:768px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 32px 20px 28px;
+        background: linear-gradient(160deg, #0f2860 70%, #f0f2f8 70%)
+      }
+
+      .hero h1 {
+        font-size: 32px
+      }
+
+      .hero-sub {
+        max-width: 100%
+      }
+
+      .hero-right {
+        width: 100%;
+        flex-direction: row
+      }
+
+      .hero-card {
+        flex: 1;
+        min-width: 0;
+        padding: 14px 12px
+      }
+
+      .hero-card .amt {
+        font-size: 19px
+      }
+    }
+
+    @media only screen and (max-width:568px) {
+      .hero-right {
+        flex-direction: row
+      }
+    }
+
+    .footnote {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      line-height: 1.9
+    }
+
+    .footnote b {
+      color: var(--text-mid)
+    }
+
+    @media(max-width:425px) {
+      .hero {
+        padding: 28px 16px 24px
+      }
+
+      .hero h1 {
+        font-size: 28px
+      }
+
+      .content {
+        padding: 24px 12px 40px
+      }
+
+      .se-row {
+        grid-template-columns: 1fr 90px;
+        grid-template-areas:
+          "name name"
+          "bar val";
+        padding: 10px 14px;
+        gap: 4px 8px;
+        min-height: unset
+      }
+
+      .se-card-head {
+        grid-template-columns: 1fr 90px;
+        padding: 10px 14px;
+        font-size: 10.5px
+      }
+
+      .se-row-name {
+        grid-area: name
+      }
+
+      .se-row-bar-wrap {
+        grid-area: bar;
+        padding: 0
+      }
+
+      .se-row-val {
+        grid-area: val;
+        font-size: 15px
+      }
+
+      .se-card-head .col-c {
+        display: none
+      }
+
+      .se-card-head span:first-child {
+        grid-column: 1 / -1
+      }
+
+      .qstats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .indices-grid {
+        grid-template-columns: 1fr
+      }
+
+      .index-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+        padding: 12px 16px
+      }
+
+      .index-item:last-child {
+        border-bottom: none
+      }
+
+      .date-nav-label {
+        display: none
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr
+      }
+
+      .modal-date-row {
+        flex-direction: column;
+        align-items: stretch
+      }
+
+      .modal-date-row input {
+        width: 100%
+      }
+    }
+
+    @media(max-width:375px) {
+      .content {
+        padding: 20px 10px 36px
+      }
+
+      .hero h1 {
+        font-size: 24px
+      }
+
+      .hero-card .amt {
+        font-size: 17px
+      }
+
+      .se-row-name.main {
+        font-size: 12px
+      }
+
+      .se-row-val {
+        font-size: 14px
+      }
+
+      .qstat .qv {
+        font-size: 16px
+      }
+
+      .index-value {
+        font-size: 18px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag"><span></span> Live Market Data</div>
+      <h1>FII / <em>DII</em><br>Activity</h1>
+      <p class="hero-sub">Cash market + Derivatives flows. NSE &amp; BSE. All figures in ₹ Crore.</p>
+      <a href="https://k2mstocks.com/contact-us" class="hero-btn">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        Contact Now
+      </a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card fii">
+        <div class="lbl">FII Net</div>
+        <div class="amt neg" id="heroFII">-4,440.47</div>
+        <div class="sub">Cr. (Cash)</div>
+      </div>
+      <div class="hero-card dii">
+        <div class="lbl">DII Net</div>
+        <div class="amt pos" id="heroDII">+6,003.53</div>
+        <div class="sub">Cr. (Cash)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="date-nav-wrap">
+    <span class="date-nav-label">History</span>
+    <button class="date-nav-btn" id="nextBtn">&#8249;</button>
+    <div class="date-tabs" id="dateTabs"></div>
+    <button class="date-nav-btn" id="prevBtn">&#8250;</button>
+  </div>
+
+  <div class="content">
+    <div class="sec-header">
+      <h2>FII / DII: Net Buy/(Sell)</h2>
+      <span class="date-chip" id="activeDateChip">Fri, 22 May 2026</span>
+      <span class="unit-tag">Rs. Crores</span>
+    </div>
+
+    <div class="qstats" id="qstats"></div>
+    <div class="se-card" id="mainTable"></div>
+
+    <!-- Market Indices Bar -->
+    <div class="indices-bar">
+      <div class="indices-bar-head">
+        <i></i>
+        <span>Market Indices — Closing Data</span>
+      </div>
+      <div class="indices-grid" id="indicesGrid"></div>
+    </div>
+
+    <p class="footnote">
+      <b>* Provisional Data.</b> Cash market figures include NSE + BSE combined equity segment. Derivatives data from
+      NSE provisional reports.
+      All amounts in Indian Rupees (Crore). &nbsp;|&nbsp; <b>Source:</b> StockEdge / NSE. &nbsp;|&nbsp; <b>* =
+        Provisional &nbsp; + = Expand sub-indices</b>
+    </p>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add / Edit Date Data</h3>
+        <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-date-row">
+          <label>Date</label>
+          <input type="date" id="editDate" />
+          <label style="margin-left:8px">Label</label>
+          <input type="text" id="editLabel" placeholder="e.g. Fri, 22 May 2026" style="flex:1" />
+        </div>
+        <div class="modal-section-lbl">Cash Market</div>
+        <div class="field-grid">
+          <div class="field-group"><label>FII Cash Market Net (₹ Cr)</label><input class="neg-field" type="number"
+              id="f_fiiCash" step="0.01" /></div>
+          <div class="field-group"><label>DII Cash Market Net (₹ Cr)</label><input class="pos-field" type="number"
+              id="f_diiCash" step="0.01" /></div>
+        </div>
+        <div class="modal-section-lbl">FII Index Futures — Sub Indices</div>
+        <div class="field-grid">
+          <div class="field-group"><label>FII Index Futures TOTAL (₹ Cr)</label><input type="number"
+              id="f_fiiIdxFutTotal" step="0.01" /></div>
+          <div class="field-group"><label>Nifty 50 (₹ Cr)</label><input type="number" id="f_nifty50Fut" step="0.01" />
+          </div>
+          <div class="field-group"><label>Nifty Bank (₹ Cr)</label><input type="number" id="f_niftyBankFut"
+              step="0.01" /></div>
+          <div class="field-group"><label>Nifty Fin Services (₹ Cr)</label><input type="number" id="f_niftyFinFut"
+              step="0.01" /></div>
+          <div class="field-group"><label>Nifty India FPI 150 (₹ Cr)</label><input type="number" id="f_niftyFpiFut"
+              step="0.01" /></div>
+          <div class="field-group"><label>Nifty Midcap Select (₹ Cr)</label><input type="number" id="f_niftyMidFut"
+              step="0.01" /></div>
+          <div class="field-group"><label>Nifty Next 50 (₹ Cr)</label><input type="number" id="f_niftyNxt50Fut"
+              step="0.01" /></div>
+        </div>
+        <div class="modal-section-lbl">FII Index Options — Sub Indices</div>
+        <div class="field-grid">
+          <div class="field-group"><label>FII Index Options TOTAL (₹ Cr)</label><input type="number"
+              id="f_fiiIdxOptTotal" step="0.01" /></div>
+          <div class="field-group"><label>Nifty 50 Options (₹ Cr)</label><input type="number" id="f_nifty50Opt"
+              step="0.01" /></div>
+          <div class="field-group"><label>Nifty Bank Options (₹ Cr)</label><input type="number" id="f_niftyBankOpt"
+              step="0.01" /></div>
+          <div class="field-group"><label>Nifty Fin Services Options (₹ Cr)</label><input type="number"
+              id="f_niftyFinOpt" step="0.01" /></div>
+          <div class="field-group"><label>Nifty Midcap Select Options (₹ Cr)</label><input type="number"
+              id="f_niftyMidOpt" step="0.01" /></div>
+          <div class="field-group"><label>Nifty Next 50 Options (₹ Cr)</label><input type="number" id="f_niftyNxt50Opt"
+              step="0.01" /></div>
+        </div>
+        <div class="modal-section-lbl">FII Stock Futures &amp; Options</div>
+        <div class="field-grid">
+          <div class="field-group"><label>FII Stock Futures Net (₹ Cr)</label><input type="number" id="f_fiiStkFut"
+              step="0.01" /></div>
+          <div class="field-group"><label>FII Stock Options TOTAL (₹ Cr)</label><input type="number" id="f_fiiStkOpt"
+              step="0.01" /></div>
+          <div class="field-group"><label>Nifty India FPI 150 (Stk Opt) (₹ Cr)</label><input type="number"
+              id="f_niftyFpiStkOpt" step="0.01" /></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button class="btn-save" onclick="saveData()">Save Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const allData = {
+      "2026-12-01": {
+        label: "Tue, 01 Dec 2026",
+        short: "01 Dec",
+        fiiCash: 604.06,
+        diiCash: -119.36,
+        idxFut: {
+          total: 290.15,
+          subs: [
+            { name: "Nifty 50", val: -40.08 },
+            { name: "Nifty Bank", val: 253.18 },
+            { name: "Nifty Financial Services", val: 0.18 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: 76.87 },
+            { name: "Nifty Next 50", val: 0.00 }
+          ]
+        },
+        idxOpt: {
+          total: 74357.34,
+          subs: [
+            { name: "Nifty 50", val: 74290.80 },
+            { name: "Nifty Bank", val: -137.78 },
+            { name: "Nifty Financial Services", val: -28.95 },
+            { name: "Nifty India FPI 150", val: 0.18 },
+            { name: "Nifty Midcap Select", val: 232.36 },
+            { name: "Nifty Next 50", val: 0.74 }
+          ]
+        },
+        stkFut: 216.67,
+        stkOpt: { total: -466.95, subs: [] },
+        indices: {
+          nifty: { val: 25893.25, chg: -257.30, pct: -1.0 },
+          vix: { val: 15.77, chg: -0.39, pct: -2.4 },
+          sensex: { val: 84483.08, chg: -537.94, pct: -0.6 }
+        }
+      },
+      "2026-12-02": {
+        label: "Wed, 02 Dec 2026",
+        short: "02 Dec",
+        fiiCash: 1288.40,
+        diiCash: 2268.03,
+        idxFut: {
+          total: -894.25,
+          subs: [
+            { name: "Nifty 50", val: -554.37 },
+            { name: "Nifty Bank", val: -343.12 },
+            { name: "Nifty Financial Services", val: -1.37 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: 4.80 },
+            { name: "Nifty Next 50", val: -0.19 }
+          ]
+        },
+        idxOpt: {
+          total: -11203.71,
+          subs: [
+            { name: "Nifty 50", val: -11964.22 },
+            { name: "Nifty Bank", val: 890.12 },
+            { name: "Nifty Financial Services", val: 12.92 },
+            { name: "Nifty India FPI 150", val: 0.31 },
+            { name: "Nifty Midcap Select", val: -143.23 },
+            { name: "Nifty Next 50", val: 0.37 }
+          ]
+        },
+        stkFut: -245.59,
+        stkOpt: { total: -1011.86, subs: [] },
+        indices: {
+          nifty: { val: 25670.00, chg: -223.25, pct: -0.9 },
+          vix: { val: 16.09, chg: 0.32, pct: 2.0 },
+          sensex: { val: 83630.69, chg: -852.39, pct: -1.0 }
+        }
+      },
+      "2026-12-03": {
+        label: "Thu, 03 Dec 2026",
+        short: "03 Dec",
+        fiiCash: -1096.08,
+        diiCash: 18.03,
+        idxFut: {
+          total: -759,
+          subs: [
+            { name: "Nifty 50", val: -455.70 },
+            { name: "Nifty Bank", val: -308.84 },
+            { name: "Nifty Financial Services", val: +0.18 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: +5.24 },
+            { name: "Nifty Next 50", val: -0.18 }
+          ]
+        },
+        idxOpt: {
+          total: 132.24,
+          subs: [
+            { name: "Nifty 50", val: +552.30 },
+            { name: "Nifty Bank", val: -468.30 },
+            { name: "Nifty Financial Services", val: +5.50 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: +42.74 },
+            { name: "Nifty Next 50", val: 0.00 }
+          ]
+        },
+        stkFut: +2187.27,
+        stkOpt: { total: +349.14, subs: [] },
+        indices: {
+          nifty: { val: 25648.50, chg: -21.50, pct: -0.1 },
+          vix: { val: 15.31, chg: -0.78, pct: -4.9 },
+          sensex: { val: 83367.37, chg: -263.32, pct: -0.3 }
+        }
+      },
+      "2026-12-04": {
+        label: "Fri, 04 Dec 2026",
+        short: "04 Dec",
+        fiiCash: -456.31,
+        diiCash: 743.19,
+        idxFut: {
+          total: 1032.13,
+          subs: [
+            { name: "Nifty 50", val: +89.73 },
+            { name: "Nifty Bank", val: +1179.99 },
+            { name: "Nifty Financial Services", val: -1.26 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: -236.16 },
+            { name: "Nifty Next 50", val: -0.18 }
+          ]
+        },
+        idxOpt: {
+          total: -6885.41,
+          subs: [
+            { name: "Nifty 50", val: -6200.63 },
+            { name: "Nifty Bank", val: -337.60 },
+            { name: "Nifty Financial Services", val: -55.87 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: -292.23 },
+            { name: "Nifty Next 50", val: +0.92 }
+          ]
+        },
+        stkFut: +1074.70,
+        stkOpt: { total: -494.91, subs: [] },
+        indices: {
+          nifty: { val: 25698.90, chg: +50.40, pct: 0.2 },
+          vix: { val: 15.06, chg: -0.25, pct: -1.6 },
+          sensex: { val: 83796.94, chg: +429.57, pct: 0.5 }
+        }
+      },
+
+      "2026-12-07": {
+        label: "Mon, 07 Dec 2026",
+        short: "07 Dec",
+        fiiCash: 683.64,
+        diiCash: 3344.60,
+        idxFut: {
+          total: 32.79,
+          subs: [
+            { name: "Nifty 50", val: 249.27 },
+            { name: "Nifty Bank", val: -276.52 },
+            { name: "Nifty Financial Services", val: -0.87 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: +60.35 },
+            { name: "Nifty Next 50", val: +0.56 }
+          ]
+        },
+        idxOpt: {
+          total: -3558.77,
+          subs: [
+            { name: "Nifty 50", val: -3283.63 },
+            { name: "Nifty Bank", val: -293.06 },
+            { name: "Nifty Financial Services", val: +18.03 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: -0.27 },
+            { name: "Nifty Next 50", val: +0.18 }
+          ]
+        },
+        stkFut: +2228.61,
+        stkOpt: { total: +158.29, subs: [] },
+        indices: {
+          nifty: { val: 25921.20, chg: +222.30, pct: 0.9 },
+          vix: { val: 14.96, chg: -0.10, pct: -0.7 },
+          sensex: { val: 84478.13, chg: +681.19, pct: 0.8 }
+        }
+      },
+      "2026-12-08": {
+        label: "Tue, 08 Dec 2026",
+        short: "08 Dec",
+        fiiCash: -10230.39,
+        diiCash: 14879.40,
+        idxFut: {
+          total: 357.31,
+          subs: [
+            { name: "Nifty 50", val: +636.94 },
+            { name: "Nifty Bank", val: -374.85 },
+            { name: "Nifty Financial Services", val: -2.80 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: +98.58 },
+            { name: "Nifty Next 50", val: -0.56 }
+          ]
+        },
+        idxOpt: {
+          total: -874.71,
+          subs: [
+            { name: "Nifty 50", val: -1185.60 },
+            { name: "Nifty Bank", val: +262.19 },
+            { name: "Nifty Financial Services", val: -44.85 },
+            { name: "Nifty India FPI 150", val: -0.15 },
+            { name: "Nifty Midcap Select", val: +93.33 },
+            { name: "Nifty Next 50", val: +0.37 }
+          ]
+        },
+        stkFut: +658.17,
+        stkOpt: { total: -142.94, subs: [] },
+        indices: {
+          nifty: { val: 25935.35, chg: +14.15, pct: 0.1 },
+          vix: { val: 14.43, chg: -0.53, pct: -3.5 },
+          sensex: { val: 84406.94, chg: -71.19, pct: -0.1 }
+        }
+      },
+      "2026-12-09": {
+        label: "Wed, 09 Dec 2026",
+        short: "09 Dec",
+        fiiCash: +3412.23,
+        diiCash: -654.44,
+        idxFut: {
+          total: -188.11,
+          subs: [
+            { name: "Nifty 50", val: -67.92 },
+            { name: "Nifty Bank", val: -109.46 },
+            { name: "Nifty Financial Services", val: +0.52 },
+            { name: "Nifty India FPI 150", val: 0.00 },
+            { name: "Nifty Midcap Select", val: -11.25 },
+            { name: "Nifty Next 50", val: 0.00 }
+          ]
+        },
+        idxOpt: {
+          total: -7177.47,
+          subs: [
+            { name: "Nifty 50", val: -7250.66 },
+            { name: "Nifty Bank", val: +161.58 },
+            { name: "Nifty Financial Services", val: -18.72 },
+            { name: "Nifty India FPI 150", val: -0.60 },
+            { name: "Nifty Midcap Select", val: -69.06 },
+            { name: "Nifty Next 50", val: 0.00 }
+          ]
+        },
+        stkFut: -110.22,
+        stkOpt: { total: +180.72, subs: [] },
+        indices: {
+          nifty: { val: 25963.35, chg: +28.00, pct: 0.1 },
+          vix: { val: 14.45, chg: +0.02, pct: 0.1 },
+          sensex: { val: 84512.45, chg: +105.51, pct: 0.1 }
+        }
+      },
+     
+
+    };
+
+    const dateKeys = Object.keys(allData).sort((a, b) => b.localeCompare(a));
+    let activeIdx = 0;
+
+    function fmt(v) { if (v === undefined || v === null) return '—'; const s = v >= 0 ? '+' : ''; return s + Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' Cr' }
+    function fmtShort(v) { if (v === undefined || v === null) return '—'; const s = v >= 0 ? '+' : ''; return s + Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }
+    function cls(v) { return v >= 0 ? 'pos' : 'neg' }
+    function fmtNum(v, dec = 2) { return Math.abs(v).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) }
+
+    function findMax(d) {
+      const vals = [Math.abs(d.fiiCash), Math.abs(d.diiCash), Math.abs(d.idxFut.total), Math.abs(d.idxOpt.total), Math.abs(d.stkFut), Math.abs(d.stkOpt.total || 0)];
+      d.idxFut.subs.forEach(s => vals.push(Math.abs(s.val)));
+      d.idxOpt.subs.forEach(s => vals.push(Math.abs(s.val)));
+      d.stkOpt.subs.forEach(s => vals.push(Math.abs(s.val)));
+      return Math.max(...vals);
+    }
+
+    function barHTML(v, max) {
+      const pct = Math.min(Math.abs(v) / max * 100, 48);
+      const cl = v >= 0 ? 'pos' : 'neg';
+      return `<div class="se-bar-container"><div class="bar-seg ${cl}" style="width:${pct}%"></div></div>`;
+    }
+
+    function renderIndices(idx) {
+      const items = [
+        { name: 'NIFTY 50', key: 'nifty' },
+        { name: 'INDIA VIX', key: 'vix' },
+        { name: 'SENSEX', key: 'sensex' }
+      ];
+      let html = '';
+      items.forEach(item => {
+        const d = idx[item.key];
+        const isPos = d.chg >= 0;
+        const arrow = isPos ? '▲' : '▼';
+        const cl = isPos ? 'pos' : 'neg';
+        html += `
+      <div class="index-item">
+        <div class="index-name">${item.name}</div>
+        <div class="index-value">${fmtNum(d.val)}</div>
+        <div class="index-change ${cl}">
+          <span class="chg-arrow">${arrow}</span>
+          <span>${fmtNum(Math.abs(d.chg))} (${arrow}${Math.abs(d.pct).toFixed(1)}%)</span>
+        </div>
+      </div>`;
+      });
+      document.getElementById('indicesGrid').innerHTML = html;
+    }
+
+    function render(d) {
+      const max = findMax(d);
+
+      document.getElementById('qstats').innerHTML = `
+    <div class="qstat"><div class="ql">FII Cash</div><div class="qv ${cls(d.fiiCash)}">${fmtShort(d.fiiCash)}</div></div>
+    <div class="qstat"><div class="ql">DII Cash</div><div class="qv ${cls(d.diiCash)}">${fmtShort(d.diiCash)}</div></div>
+    <div class="qstat"><div class="ql">Index Futures</div><div class="qv ${cls(d.idxFut.total)}">${fmtShort(d.idxFut.total)}</div></div>
+    <div class="qstat"><div class="ql">Index Options</div><div class="qv ${cls(d.idxOpt.total)}">${fmtShort(d.idxOpt.total)}</div></div>
+    <div class="qstat"><div class="ql">Stock Futures</div><div class="qv ${cls(d.stkFut)}">${fmtShort(d.stkFut)}</div></div>
+    <div class="qstat"><div class="ql">Stock Options</div><div class="qv ${cls(d.stkOpt.total || 0)}">${fmtShort(d.stkOpt.total || 0)}</div></div>
+  `;
+
+      document.getElementById('heroFII').textContent = fmtShort(d.fiiCash);
+      document.getElementById('heroFII').className = 'amt ' + cls(d.fiiCash);
+      document.getElementById('heroDII').textContent = fmtShort(d.diiCash);
+      document.getElementById('heroDII').className = 'amt ' + cls(d.diiCash);
+
+      if (d.indices) renderIndices(d.indices);
+
+      const rows = [
+        { name: 'FII Cash Market<sup style="font-size:9px;color:var(--orange)">*</sup>', val: d.fiiCash, expandable: false },
+        { name: 'DII Cash Market<sup style="font-size:9px;color:var(--orange)">*</sup>', val: d.diiCash, expandable: false },
+        { name: 'FII Index Futures', val: d.idxFut.total, expandable: true, subs: d.idxFut.subs, id: 'row-idxfut' },
+        { name: 'FII Index Options', val: d.idxOpt.total, expandable: true, subs: d.idxOpt.subs, id: 'row-idxopt' },
+        { name: 'FII Stock Futures', val: d.stkFut, expandable: false },
+        { name: 'FII Stock Options', val: d.stkOpt.total || 0, expandable: true, subs: d.stkOpt.subs, id: 'row-stkopt' }
+      ];
+
+      let html = `<div class="se-card-head"><span>Segment</span><span class="col-c">Net Buy / (Sell) — Bar</span><span class="col-r">Rs. Crores</span></div>`;
+
+      rows.forEach((r, i) => {
+        const rowId = r.id || `row-${i}`;
+        if (r.expandable) {
+          html += `<div class="se-row expandable" id="${rowId}" onclick="toggleExpand('${rowId}')"><div class="se-row-name main"><span class="expand-icon">+</span>${r.name}</div><div class="se-row-bar-wrap">${barHTML(r.val, max)}</div><div class="se-row-val ${cls(r.val)}">${fmt(r.val)}</div></div><div class="child-section" id="child-${rowId}">`;
+          r.subs.forEach(s => {
+            html += `<div class="se-row child-row"><div class="se-row-name" style="padding-left:8px"><span style="width:8px;height:8px;background:var(--border);border-radius:50%;display:inline-block;flex-shrink:0"></span>${s.name}</div><div class="se-row-bar-wrap">${barHTML(s.val, max)}</div><div class="se-row-val ${cls(s.val)}">${fmt(s.val)}</div></div>`;
+          });
+          html += `</div>`;
+        } else {
+          html += `<div class="se-row"><div class="se-row-name main">${r.name}</div><div class="se-row-bar-wrap">${barHTML(r.val, max)}</div><div class="se-row-val ${cls(r.val)}">${fmt(r.val)}</div></div>`;
+        }
+      });
+
+      document.getElementById('mainTable').innerHTML = html;
+    }
+
+    function toggleExpand(rowId) {
+      const row = document.getElementById(rowId);
+      const child = document.getElementById('child-' + rowId);
+      const icon = row.querySelector('.expand-icon');
+      const isOpen = row.classList.toggle('open');
+      child.classList.toggle('open', isOpen);
+      icon.textContent = isOpen ? '−' : '+';
+    }
+
+    function buildTabs() {
+      const tabs = document.getElementById('dateTabs');
+      tabs.innerHTML = '';
+      dateKeys.forEach((key, i) => {
+        const d = allData[key];
+        const p = d.short.split(' ');
+        const btn = document.createElement('button');
+        btn.className = 'date-tab' + (i === activeIdx ? ' active' : '');
+        btn.innerHTML = `<span class="day-name">${d.label.split(',')[0]}</span><span class="day-num">${p[0]} ${p[1]}</span>`;
+        btn.onclick = () => { activeIdx = i; selectDate() };
+        tabs.appendChild(btn);
+      });
+    }
+    function selectDate() {
+      document.querySelectorAll('.date-tab').forEach((t, i) => t.classList.toggle('active', i === activeIdx));
+      const key = dateKeys[activeIdx];
+      document.getElementById('activeDateChip').textContent = allData[key].label;
+      render(allData[key]);
+      document.querySelectorAll('.date-tab')[activeIdx]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    document.getElementById('prevBtn').onclick = () => { if (activeIdx < dateKeys.length - 1) { activeIdx++; buildTabs(); selectDate() } };
+    document.getElementById('nextBtn').onclick = () => { if (activeIdx > 0) { activeIdx--; buildTabs(); selectDate() } };
+
+    function openModal() {
+      const key = dateKeys[activeIdx]; const d = allData[key];
+      document.getElementById('editDate').value = key;
+      document.getElementById('editLabel').value = d.label;
+      document.getElementById('f_fiiCash').value = d.fiiCash;
+      document.getElementById('f_diiCash').value = d.diiCash;
+      document.getElementById('f_fiiIdxFutTotal').value = d.idxFut.total;
+      const fs = d.idxFut.subs;
+      ['f_nifty50Fut', 'f_niftyBankFut', 'f_niftyFinFut', 'f_niftyFpiFut', 'f_niftyMidFut', 'f_niftyNxt50Fut'].forEach((id, i) => { document.getElementById(id).value = fs[i]?.val || 0 });
+      document.getElementById('f_fiiIdxOptTotal').value = d.idxOpt.total;
+      const os = d.idxOpt.subs;
+      ['f_nifty50Opt', 'f_niftyBankOpt', 'f_niftyFinOpt', 'f_niftyMidOpt', 'f_niftyNxt50Opt'].forEach((id, i) => { document.getElementById(id).value = os[i]?.val || 0 });
+      document.getElementById('f_fiiStkFut').value = d.stkFut;
+      document.getElementById('f_fiiStkOpt').value = d.stkOpt.total || 0;
+      document.getElementById('f_niftyFpiStkOpt').value = d.stkOpt.subs[0]?.val || 0;
+      document.getElementById('modalTitle').textContent = 'Edit: ' + d.label;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('open') }
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal() });
+
+    function g(id) { return parseFloat(document.getElementById(id).value) || 0 }
+    function saveData() {
+      const dateVal = document.getElementById('editDate').value;
+      const labelVal = document.getElementById('editLabel').value || dateVal;
+      if (!dateVal) { alert('Date required!'); return }
+      const dObj = new Date(dateVal);
+      const shortStr = dObj.getDate() + ' ' + dObj.toLocaleString('en-IN', { month: 'short' });
+      allData[dateVal] = { label: labelVal, short: shortStr, fiiCash: g('f_fiiCash'), diiCash: g('f_diiCash'), idxFut: { total: g('f_fiiIdxFutTotal'), subs: [{ name: 'Nifty 50', val: g('f_nifty50Fut') }, { name: 'Nifty Bank', val: g('f_niftyBankFut') }, { name: 'Nifty Financial Services', val: g('f_niftyFinFut') }, { name: 'Nifty India FPI 150', val: g('f_niftyFpiFut') }, { name: 'Nifty Midcap Select', val: g('f_niftyMidFut') }, { name: 'Nifty Next 50', val: g('f_niftyNxt50Fut') }] }, idxOpt: { total: g('f_fiiIdxOptTotal'), subs: [{ name: 'Nifty 50', val: g('f_nifty50Opt') }, { name: 'Nifty Bank', val: g('f_niftyBankOpt') }, { name: 'Nifty Financial Services', val: g('f_niftyFinOpt') }, { name: 'Nifty Midcap Select', val: g('f_niftyMidOpt') }, { name: 'Nifty Next 50', val: g('f_niftyNxt50Opt') }] }, stkFut: g('f_fiiStkFut'), stkOpt: { total: g('f_fiiStkOpt'), subs: [{ name: 'Nifty India FPI 150', val: g('f_niftyFpiStkOpt') }] } };
+      const newKeys = Object.keys(allData).sort((a, b) => b.localeCompare(a));
+      dateKeys.length = 0; newKeys.forEach(k => dateKeys.push(k));
+      activeIdx = dateKeys.indexOf(dateVal);
+      buildTabs(); selectDate(); closeModal();
+    }
+
+    buildTabs();
+    selectDate();
+  </script>
+</body>
