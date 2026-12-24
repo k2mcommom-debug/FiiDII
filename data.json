@@ -600,5 +600,91 @@
     "pct": -0.56
    }
   }
+ },
+ "2026-12-24": {
+  "label": "Thu, 24 Dec 2026",
+  "short": "24 Dec",
+  "fiiCash": -1855.15,
+  "diiCash": 2211.2,
+  "idxFut": {
+   "total": -807.42,
+   "subs": [
+    {
+     "name": "Nifty 50",
+     "val": -879.78
+    },
+    {
+     "name": "Nifty Bank",
+     "val": -129.38
+    },
+    {
+     "name": "Nifty Financial Services",
+     "val": -0.34
+    },
+    {
+     "name": "Nifty India FPI 150",
+     "val": 0.0
+    },
+    {
+     "name": "Nifty Midcap Select",
+     "val": 202.1
+    },
+    {
+     "name": "Nifty Next 50",
+     "val": -0.02
+    }
+   ]
+  },
+  "idxOpt": {
+   "total": 914.08,
+   "subs": [
+    {
+     "name": "Nifty 50",
+     "val": 6705.41
+    },
+    {
+     "name": "Nifty Bank",
+     "val": -5628.1
+    },
+    {
+     "name": "Nifty Financial Services",
+     "val": 70.33
+    },
+    {
+     "name": "Nifty India FPI 150",
+     "val": 0.0
+    },
+    {
+     "name": "Nifty Midcap Select",
+     "val": -225.05
+    },
+    {
+     "name": "Nifty Next 50",
+     "val": -9.93
+    }
+   ]
+  },
+  "stkFut": -1747.13,
+  "stkOpt": {
+   "total": -326.33,
+   "subs": []
+  },
+  "indices": {
+   "nifty": {
+    "val": 25280.4,
+    "chg": -245.6,
+    "pct": -0.96
+   },
+   "vix": {
+    "val": 12.66,
+    "chg": -0.42,
+    "pct": -3.19
+   },
+   "sensex": {
+    "val": 82141.19,
+    "chg": -824.14,
+    "pct": -0.99
+   }
+  }
  }
 }
