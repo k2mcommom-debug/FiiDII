@@ -1030,5 +1030,91 @@
     "pct": 0.7
    }
   }
+ },
+ "2027-01-01": {
+  "label": "Fri, 01 Jan 2027",
+  "short": "01 Jan",
+  "fiiCash": -683.65,
+  "diiCash": -1215.61,
+  "idxFut": {
+   "total": -305.51,
+   "subs": [
+    {
+     "name": "Nifty 50",
+     "val": -304.97
+    },
+    {
+     "name": "Nifty Bank",
+     "val": 20.26
+    },
+    {
+     "name": "Nifty Financial Services",
+     "val": 0.17
+    },
+    {
+     "name": "Nifty India FPI 150",
+     "val": 0.0
+    },
+    {
+     "name": "Nifty Midcap Select",
+     "val": -20.97
+    },
+    {
+     "name": "Nifty Next 50",
+     "val": 0.0
+    }
+   ]
+  },
+  "idxOpt": {
+   "total": -8246.82,
+   "subs": [
+    {
+     "name": "Nifty 50",
+     "val": -8042.71
+    },
+    {
+     "name": "Nifty Bank",
+     "val": -39.36
+    },
+    {
+     "name": "Nifty Financial Services",
+     "val": -0.72
+    },
+    {
+     "name": "Nifty India FPI 150",
+     "val": 0.0
+    },
+    {
+     "name": "Nifty Midcap Select",
+     "val": -164.4
+    },
+    {
+     "name": "Nifty Next 50",
+     "val": 0.36
+    }
+   ]
+  },
+  "stkFut": -99.84,
+  "stkOpt": {
+   "total": -861.86,
+   "subs": []
+  },
+  "indices": {
+   "nifty": {
+    "val": 25275.5,
+    "chg": -34.4,
+    "pct": -0.14
+   },
+   "vix": {
+    "val": 13.28,
+    "chg": -0.08,
+    "pct": -0.62
+   },
+   "sensex": {
+    "val": 82228.83,
+    "chg": -20.36,
+    "pct": -0.02
+   }
+  }
  }
 }
